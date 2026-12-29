@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142b4a">
+    <title>Reyon SKT Takip</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <header class="header">
+        <div>
+            <h1>Reyon SKT Takip</h1>
+            <p>Ürün son kullanma tarihi yönetimi</p>
+        </div>
+        <div class="header-icon">📦</div>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>Toplam Ürün</span>
+            <strong id="totalCount">0</strong>
+        </div>
+        <div class="stat-card warning">
+            <span>Yaklaşan SKT</span>
+            <strong id="soonCount">0</strong>
+        </div>
+        <div class="stat-card danger">
+            <span>Süresi Geçmiş</span>
+            <strong id="expiredCount">0</strong>
+        </div>
+        <div class="stat-card success">
+            <span>Kontrol Edilen</span>
+            <strong id="checkedCount">0</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2 id="productFormTitle">Yeni Ürün Ekle</h2>
+
+        <form id="productForm">
+
+            <label for="productName">Ürün Adı</label>
+            <input id="productName" type="text"
+                   placeholder="Örn. 1 Litre Süt" required>
+
+            
+<label for="barcode">Barkod Numarası</label>
+
+<div class="barcode-input-area">
+    <input id="barcode" type="text"
+           placeholder="Barkodu girin veya okutun"
+           autocomplete="off">
+
+    <button type="button" id="startScanner">
+        📷 Barkod Oku
+    </button>
+</div>
+
+<p id="barcodeMessage" class="barcode-message">
+    Barkodu kamerayla okutabilir veya elle girebilirsin.
+</p>
+
+<div id="scannerBox" class="scanner-box" hidden>
+    <video id="scannerVideo" autoplay playsinline></video>
+
+    <button type="button" id="stopScanner">
+        Kamerayı Kapat
+    </button>
+</div>
+
+
+            <label for="category">Reyon</label>
+            <select id="category" required></select>
+
+            <label for="expiryDate">Son Kullanma Tarihi</label>
+            <input id="expiryDate" type="date" required>
+
+            <label for="reminderDate">Hatırlatma Tarihi</label>
+            <input id="reminderDate" type="date" required>
+
+            <button type="submit" class="primary-button" id="saveProductButton">
+                Ürünü Kaydet
+            </button>
+
+            <button type="button" class="cancel-button" id="cancelEditButton" hidden>
+                Düzenlemeyi İptal Et
+            </button>
+
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Reyon Yönetimi</h2>
+
+        <div class="category-add">
+            <input id="newCategory" type="text"
+                   placeholder="Yeni reyon adı">
+            <button id="addCategory" type="button">Ekle</button>
+        </div>
+
+        <div id="categoryList" class="category-list"></div>
+    </section>
+
+<section class="panel">
+    <h2>Veri Yedekleme</h2>
+
+    <p class="panel-description">
+        Ürünlerini ve reyonlarını dosya olarak yedekleyebilir,
+        daha sonra tekrar geri yükleyebilirsin.
+    </p>
+
+    <div class="backup-actions">
+        <button type="button" id="exportBackup" class="backup-button">
+            ⬇ Yedek Oluştur
+        </button>
+
+        <button type="button" id="importBackup" class="restore-button">
+            ⬆ Yedek Geri Yükle
+        </button>
+    </div>
+
+    <input type="file" id="backupFile" accept=".json,application/json" hidden>
+
+    <p id="backupMessage" class="backup-message">
+        Son yedekleme işlemi bekleniyor.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Ürün Raporu</h2>
+
+    <div class="report-grid">
+        <div class="report-card">
+            <span>Toplam Kayıt</span>
+            <strong id="reportTotal">0</strong>
+        </div>
+
+        <div class="report-card report-danger">
+            <span>Süresi Geçmiş</span>
+            <strong id="reportExpired">0</strong>
+        </div>
+
+        <div class="report-card report-warning">
+            <span>Yaklaşan SKT</span>
+            <strong id="reportSoon">0</strong>
+        </div>
+
+        <div class="report-card report-success">
+            <span>Kontrol Edilen</span>
+            <strong id="reportChecked">0</strong>
+        </div>
+
+        <div class="report-card">
+            <span>Kontrol Bekleyen</span>
+            <strong id="reportWaiting">0</strong>
+        </div>
+    </div>
+
+    <h3 class="report-subtitle">Reyonlara Göre Ürün Sayısı</h3>
+
+    <div id="categoryReport" class="category-report"></div>
+</section>
+
+<!-- BİLDİRİM VE HATIRLATMALAR -->
+<section class="panel" id="notificationSection">
+    <h2>🔔 Bildirim ve Hatırlatmalar</h2>
+
+    <p id="notificationStatus">
+        Bildirim izni henüz kontrol edilmedi.
+    </p>
+
+    <button type="button" id="enableNotifications">
+        Bildirimleri Etkinleştir
+    </button>
+
+    <div class="report-grid">
+        <div class="report-card report-warning">
+            <span>Bugün Hatırlatılacak</span>
+            <strong id="notificationToday">0</strong>
+        </div>
+
+        <div class="report-card report-danger">
+            <span>Geciken Hatırlatmalar</span>
+            <strong id="notificationMissed">0</strong>
+        </div>
+    </div>
+
+    <h3 class="report-subtitle">Hatırlatma Listesi</h3>
+
+    <div id="notificationList">
+        <p class="empty-message">Henüz hatırlatma bulunmuyor.</p>
+    </div>
+</section>
+
+    <section class="panel">
+        <h2>Ürün Listesi</h2>
+
+        <input id="searchInput" type="search"
+               placeholder="Ürün veya barkod ara...">
+
+        <select id="filterCategory">
+            <option value="">Bütün reyonlar</option>
+        </select>
+
+        <select id="filterExpiry">
+            <option value="all">Bütün tarihler</option>
+            <option value="today">Bugün bitecek</option>
+            <option value="7">7 gün içinde</option>
+            <option value="15">15 gün içinde</option>
+            <option value="30">30 gün içinde</option>
+            <option value="expired">Süresi geçmiş</option>
+        </select>
+
+        <div id="productList" class="product-list">
+            <p class="empty-message">Henüz ürün eklenmedi.</p>
+        </div>
+    </section>
+
+</div>
+
+<script src="https://unpkg.com/@zxing/library@0.23.0/umd/index.min.js"></script>
+<script src="https://unpkg.com/@zxing/browser@0.2.1/umd/zxing-browser.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

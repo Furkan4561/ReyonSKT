@@ -1,0 +1,502 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #263445;
+}
+
+.app-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.header {
+    background: #142b4a;
+    color: white;
+    padding: 22px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0 0 7px;
+    font-size: 24px;
+}
+
+.header p {
+    margin: 0;
+    color: #d4dfeb;
+    font-size: 13px;
+}
+
+.header-icon {
+    font-size: 35px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 17px;
+    border-radius: 13px;
+    border-left: 5px solid #276caa;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 27px;
+    margin-top: 8px;
+}
+
+.stat-card.warning {
+    border-color: #e99519;
+}
+
+.stat-card.danger {
+    border-color: #d94343;
+}
+
+.stat-card.success {
+    border-color: #198754;
+}
+
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.panel h2 {
+    margin: 0 0 18px;
+    font-size: 19px;
+    color: #142b4a;
+}
+
+label {
+    display: block;
+    margin: 13px 0 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8e0e8;
+    border-radius: 9px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #276caa;
+}
+
+button {
+    cursor: pointer;
+}
+
+.primary-button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    background: #276caa;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.cancel-button {
+    width: 100%;
+    margin-top: 9px;
+    padding: 12px;
+    background: #e9eef4;
+    color: #263445;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.category-add {
+    display: flex;
+    gap: 8px;
+}
+
+.category-add button {
+    padding: 0 20px;
+    border: none;
+    border-radius: 9px;
+    background: #142b4a;
+    color: white;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.category-item {
+    background: #e9f1f9;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.category-item button {
+    border: none;
+    background: transparent;
+    color: #d94343;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+#searchInput, #filterCategory, #filterExpiry {
+    margin-bottom: 10px;
+}
+
+.product-card {
+    border: 1px solid #e0e7ef;
+    border-left: 5px solid #198754;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 12px;
+    background: white;
+}
+
+.product-card.status-warning {
+    border-left-color: #e99519;
+    background: #fffaf1;
+}
+
+.product-card.status-danger {
+    border-left-color: #d94343;
+    background: #fff5f5;
+}
+
+.product-card.status-today {
+    border-left-color: #d97706;
+    background: #fff7e8;
+}
+
+.product-card.status-checked {
+    opacity: 0.8;
+}
+
+.product-card h3 {
+    margin: 0 0 9px;
+    color: #142b4a;
+    font-size: 17px;
+}
+
+.product-card p {
+    margin: 6px 0;
+    font-size: 13px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.product-status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #e5f5ec;
+    color: #198754;
+}
+
+.product-status.warning {
+    background: #fff0d6;
+    color: #a96300;
+}
+
+.product-status.danger {
+    background: #feecec;
+    color: #c62828;
+}
+
+.product-status.today {
+    background: #ffedcc;
+    color: #a65b00;
+}
+
+.product-status.checked {
+    background: #e5f5ec;
+    color: #198754;
+}
+
+.product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.product-actions button {
+    border: none;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #e9f1f9;
+    color: #142b4a;
+    font-size: 13px;
+}
+
+.product-actions .delete-button {
+    background: #feecec;
+    color: #d94343;
+}
+
+.product-actions .check-button {
+    background: #e5f5ec;
+    color: #198754;
+}
+
+.empty-message {
+    color: #64748b;
+    text-align: center;
+    padding: 20px 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (min-width: 650px) {
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 400px) {
+    body {
+        padding: 10px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .header {
+        padding: 17px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .product-actions button {
+        flex: 1 1 auto;
+    }
+}
+
+/* Yedekleme alanı */
+
+.panel-description {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: -8px;
+}
+
+.backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.backup-actions button {
+    flex: 1;
+    min-width: 140px;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.backup-button {
+    background: #276caa;
+    color: white;
+}
+
+.restore-button {
+    background: #e9f1f9;
+    color: #142b4a;
+}
+
+.backup-message {
+    font-size: 12px;
+    color: #64748b;
+    margin: 13px 0 0;
+}
+
+/* Rapor alanı */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.report-card {
+    background: #f1f5f9;
+    padding: 14px;
+    border-radius: 10px;
+    border-left: 4px solid #276caa;
+}
+
+.report-card span {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.report-card strong {
+    display: block;
+    font-size: 23px;
+    margin-top: 7px;
+    color: #142b4a;
+}
+
+.report-card.report-danger {
+    border-left-color: #d94343;
+}
+
+.report-card.report-warning {
+    border-left-color: #e99519;
+}
+
+.report-card.report-success {
+    border-left-color: #198754;
+}
+
+.report-subtitle {
+    margin: 22px 0 12px;
+    font-size: 15px;
+    color: #142b4a;
+}
+
+.category-report {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.category-report-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    background: #f1f5f9;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.category-report-item strong {
+    color: #276caa;
+}
+
+@media (min-width: 650px) {
+    .report-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Barkod alanı */
+
+.barcode-input-area {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.barcode-input-area input {
+    flex: 1;
+    min-width: 0;
+}
+
+.barcode-input-area button {
+    padding: 10px 13px;
+    border: none;
+    border-radius: 9px;
+    background: #142b4a;
+    color: white;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.barcode-message {
+    font-size: 12px;
+    color: #64748b;
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.scanner-box {
+    margin-top: 12px;
+    padding: 12px;
+    background: #142b4a;
+    border-radius: 12px;
+}
+
+.scanner-box video {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #000;
+}
+
+.scanner-box button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #d94343;
+    color: white;
+    font-weight: bold;
+}
+
+@media (max-width: 400px) {
+    .barcode-input-area {
+        flex-direction: column;
+    }
+
+    .barcode-input-area button {
+        padding: 13px;
+    }
+}
