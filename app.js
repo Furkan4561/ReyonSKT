@@ -800,7 +800,7 @@ async function startBarcodeScanner() {
             {
                 audio: false,
                video: {
-    facingMode: { ideal: "environment" },
+   facingMode: { exact: "environment" },
     width: { ideal: 1280 },
     height: { ideal: 720 },
     frameRate: { ideal: 30 }
