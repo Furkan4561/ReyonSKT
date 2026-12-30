@@ -799,12 +799,12 @@ async function startBarcodeScanner() {
         zxingControls = await zxingReader.decodeFromConstraints(
             {
                 audio: false,
-                video: {
-                    facingMode: "user",
-                    width: { ideal: 1280 },
-                    height: { ideal: 720 },
-                    frameRate: { ideal: 30 }
-                }
+               video: {
+    facingMode: { ideal: "environment" },
+    width: { ideal: 1280 },
+    height: { ideal: 720 },
+    frameRate: { ideal: 30 }
+}
             },
             video,
             (result, error, controls) => {
