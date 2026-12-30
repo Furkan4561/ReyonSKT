@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "reyon-skt-v3";
+const CACHE_NAME = "reyon-skt-v4";
 
 const APP_FILES = [
     "./",
